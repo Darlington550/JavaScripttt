@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tinu's Info - Object & Array Assignment</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #fafafa;
+      color: #333;
+      margin: 40px;
+      padding: 20px;
+      line-height: 1.6;
+    }
+    h2 {
+      color: #d94f4f;
+    }
+    .output {
+      background-color: #fff;
+      border: 2px solid #d94f4f;
+      border-radius: 10px;
+      padding: 20px;
+      margin-top: 20px;
+      box-shadow: 2px 2px 10px rgba(0, 0, 0, 0.1);
+    }
+    code {
+      color: #1a73e8;
+    }
+  </style>
+</head>
+<body>
+
+  <h2>🎯 Goal</h2>
+  <p>To print the values of an <b>object</b> with its key, print the values of an <b>array</b> by its index number, and perform some methods on the array.</p>
+
+  <h2>📖 Story</h2>
+  <p>Tinu wants to store some information about herself and a list of her favourite colours. Use objects and arrays to display this information.</p>
+
+  <div class="output" id="output"></div>
+
+  <script>
+    // --- Object Section ---
+    const tinu = {
+      name: "Tinu",
+      age: 20,
+      occupation: "Student",
+      country: "Nigeria"
+    };
+
+    // --- Array Section ---
+    const favouriteColors = ["Blue", "Purple", "Pink", "Green"];
+
+    // Function to display the information
+    function displayInfo() {
+      let output = "";
+
+      // Display Tinu's Information
+      output += "<h3>Tinu's Information:</h3>";
+      for (let key in tinu) {
+        output += `${key}: ${tinu[key]}<br>`;
+      }
+
+      // Display favourite colours
+      output += "<h3>Tinu's Favourite Colours:</h3>";
+      for (let i = 0; i < favouriteColors.length; i++) {
+        output += `${i + 1}. ${favouriteColors[i]}<br>`;
+      }
+
+      // Demonstrate array methods
+      output += "<h3>Array Methods in Action:</h3>";
+
+      favouriteColors.push("Yellow");
+      output += `After <code>push()</code>: ${favouriteColors.join(", ")}<br>`;
+
+      favouriteColors.pop();
+      output += `After <code>pop()</code>: ${favouriteColors.join(", ")}<br>`;
+
+      favouriteColors.sort();
+      output += `After <code>sort()</code>: ${favouriteColors.join(", ")}<br>`;
+
+      favouriteColors.reverse();
+      output += `After <code>reverse()</code>: ${favouriteColors.join(", ")}<br>`;
+
+      output += `Total Colours: ${favouriteColors.length}`;
+
+      // Send everything to the page
+      document.getElementById("output").innerHTML = output;
+    }
+
+    // Display info when page loads
+    displayInfo();
+  </script>
+
+</body>
+</html>
